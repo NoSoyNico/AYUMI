@@ -37,6 +37,9 @@ let lastInteraction = null;
 let responseDismissTimer = null;
 let autoCycleTimer = null;
 let detectedSpanishTranscript = '';
+let browserMediaRecorder = null;
+let browserAudioChunks = [];
+let browserMediaStream = null;
 const openingCaptureTerminals = createOpeningCaptureTerminalTracker();
 
 // DOM Elements
@@ -364,8 +367,60 @@ async function startVoiceCapture() {
   } catch (error) {
     recordingStartInFlight = false;
     recordingAudioState = 'error';
-    console.warn('[AYUMI Audio] Dispositivo sin hardware de audio nativo:', error?.message || error);
+    console.warn('[AYUMI Audio] Sin hardware de gafas, usando micrófono del navegador/Studio:', error?.message || error);
+    await startBrowserMicFallback();
   }
+}
+
+/**
+ * Browser / Studio Microphone Fallback (when physical glasses audio is unavailable)
+ */
+async function startBrowserMicFallback() {
+  if (!navigator?.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return;
+  try {
+    browserMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    browserAudioChunks = [];
+    browserMediaRecorder = new MediaRecorder(browserMediaStream);
+    browserMediaRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) browserAudioChunks.push(ev.data);
+    };
+    browserMediaRecorder.start();
+  } catch (micErr) {
+    console.warn('[AYUMI Browser Mic Fallback] No disponible:', micErr?.message || micErr);
+    browserMediaRecorder = null;
+    browserMediaStream = null;
+  }
+}
+
+function stopBrowserMicFallback() {
+  return new Promise((resolve) => {
+    if (!browserMediaRecorder || browserMediaRecorder.state === 'inactive') {
+      if (browserMediaStream) {
+        browserMediaStream.getTracks().forEach((t) => t.stop());
+        browserMediaStream = null;
+      }
+      resolve(null);
+      return;
+    }
+    const recorder = browserMediaRecorder;
+    const stream = browserMediaStream;
+    browserMediaRecorder = null;
+    browserMediaStream = null;
+    recorder.onstop = () => {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      const blob = browserAudioChunks.length > 0
+        ? new Blob(browserAudioChunks, { type: recorder.mimeType || 'audio/webm' })
+        : null;
+      browserAudioChunks = [];
+      resolve(blob);
+    };
+    try {
+      recorder.stop();
+    } catch (e) {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      resolve(null);
+    }
+  });
 }
 
 /**
@@ -388,8 +443,10 @@ async function stopVoiceCapture() {
 
   const capture = currentRecordingCapture;
   if (!capture) {
+    const fallbackBlob = await stopBrowserMicFallback();
     if (currentState === 'LISTENING') {
-      await finishProcessing(null, detectedSpanishTranscript);
+      await transitionTo('THINKING');
+      await finishProcessing(fallbackBlob ? { browserBlob: fallbackBlob } : null, detectedSpanishTranscript);
     }
     return;
   }
@@ -427,7 +484,9 @@ function discardCapture(capture) {
  */
 async function finishProcessing(recording, detectedText = '') {
   let wavBlob = null;
-  if (recording) {
+  if (recording?.browserBlob) {
+    wavBlob = recording.browserBlob;
+  } else if (recording) {
     try {
       wavBlob = await opusRecordingToWav(recording);
     } catch (e) {
@@ -772,16 +831,26 @@ function setupEventListeners() {
   elements.providerSelect.addEventListener('change', (e) => {
     const providerId = e.target.value;
     aiManager.setActiveProvider(providerId);
-    elements.geminiKeyGroup.style.display = providerId === 'gemini' ? 'block' : 'none';
+    syncKeyInputUI(providerId);
     memoryService.saveSettings({ activeProviderId: providerId });
   });
 
-  // Save Gemini API Key
+  // Save Active AI Provider API Key
   elements.btnSaveKey.addEventListener('click', async () => {
+    const providerId = elements.providerSelect.value;
     const key = elements.geminiKeyInput.value.trim();
-    const gemini = aiManager.getProvider('gemini');
-    if (gemini?.setApiKey) gemini.setApiKey(key);
-    await memoryService.saveSettings({ geminiApiKey: key });
+    const provider = aiManager.getProvider(providerId);
+    if (provider?.setApiKey) provider.setApiKey(key);
+
+    const settingFieldMap = {
+      gemini: 'geminiApiKey',
+      openai: 'openaiApiKey',
+      claude: 'claudeApiKey',
+    };
+    const field = settingFieldMap[providerId];
+    if (field) {
+      await memoryService.saveSettings({ [field]: key });
+    }
     elements.btnSaveKey.textContent = 'OK!';
     setTimeout(() => {
       elements.btnSaveKey.textContent = i18n.t('settings.geminiKeyBtn');
@@ -798,6 +867,28 @@ function setupEventListeners() {
     await memoryService.clearHistory();
     renderHistoryUI();
   });
+}
+
+/**
+ * Sync API Key Input Field with Active Cloud Provider (Gemini / OpenAI / Claude)
+ */
+function syncKeyInputUI(providerId) {
+  const isCloud = providerId === 'gemini' || providerId === 'openai' || providerId === 'claude';
+  elements.geminiKeyGroup.style.display = isCloud ? 'block' : 'none';
+  if (!isCloud) return;
+
+  const meta = {
+    gemini: { label: 'Gemini API Key:', placeholder: 'AIzaSy...', setting: 'geminiApiKey' },
+    openai: { label: 'OpenAI API Key (ChatGPT / Whisper):', placeholder: 'sk-...', setting: 'openaiApiKey' },
+    claude: { label: 'Anthropic API Key (Claude):', placeholder: 'sk-ant-...', setting: 'claudeApiKey' },
+  }[providerId];
+
+  const lbl = document.getElementById('lbl-gemini-key');
+  if (lbl && meta) lbl.textContent = meta.label;
+  if (elements.geminiKeyInput && meta) {
+    elements.geminiKeyInput.placeholder = meta.placeholder;
+    elements.geminiKeyInput.value = memoryService.settings?.[meta.setting] || '';
+  }
 }
 
 /**
@@ -823,16 +914,23 @@ async function initializePlugin() {
     renderHistoryUI();
     setupAutoCycleTimer();
 
-    // Restore saved settings
+    // Restore saved API keys
+    const keyMap = {
+      gemini: settings.geminiApiKey,
+      openai: settings.openaiApiKey,
+      claude: settings.claudeApiKey,
+    };
+    Object.entries(keyMap).forEach(([id, key]) => {
+      if (key) {
+        const p = aiManager.getProvider(id);
+        if (p?.setApiKey) p.setApiKey(key);
+      }
+    });
+
     if (settings.activeProviderId) {
       elements.providerSelect.value = settings.activeProviderId;
       aiManager.setActiveProvider(settings.activeProviderId);
-      elements.geminiKeyGroup.style.display = settings.activeProviderId === 'gemini' ? 'block' : 'none';
-    }
-    if (settings.geminiApiKey) {
-      elements.geminiKeyInput.value = settings.geminiApiKey;
-      const gemini = aiManager.getProvider('gemini');
-      if (gemini?.setApiKey) gemini.setApiKey(settings.geminiApiKey);
+      syncKeyInputUI(settings.activeProviderId);
     }
     if (settings.ouraToken && elements.ouraTokenInput) {
       elements.ouraTokenInput.value = settings.ouraToken;
@@ -855,16 +953,17 @@ async function initializePlugin() {
       }
     });
 
-    // Physical button on glasses
+    // Physical button on glasses (supports both numeric Bridge action codes and single/long tap events)
     gm.device.onButton((event) => {
       console.log('[AYUMI Glass Button]', event);
-      if (event.action === 1) { // SINGLE CLICK: Cycle Health view or wake
+      const action = event?.action ?? event?.type;
+      if (action === 1 || action === 'single') { // SINGLE CLICK: Cycle Health view
         if (currentState === 'IDLE' || currentState === 'RESPONSE') {
           cycleHudView();
         }
-      } else if (event.action === 3) { // LONG PRESS (Hold to talk)
+      } else if (action === 3 || action === 'long') { // LONG PRESS: Hold/Start voice capture
         startVoiceCapture();
-      } else if (event.action === 5) { // RELEASE (Finish talk)
+      } else if (action === 5 || action === 'release' || action === 'up') { // RELEASE: Finish talk
         stopVoiceCapture();
       }
     });
@@ -880,13 +979,22 @@ async function initializePlugin() {
     await transitionTo('IDLE');
   } catch (error) {
     console.warn('[AYUMI] Bootstrap error (modo navegador/simulador):', error);
-    await memoryService.init();
+    const settings = (await memoryService.init()) || memoryService.settings || {};
     await healthService.init();
-    applyLanguage('es');
+    applyLanguage(settings.language || 'es');
     setMobilityMode(healthService.mobilityMode || 'wheelchair');
     updateHealthDOM();
     renderHistoryUI();
     setupAutoCycleTimer();
+    ['gemini', 'openai', 'claude'].forEach((id) => {
+      const k = settings[`${id}ApiKey`];
+      if (k) aiManager.getProvider(id)?.setApiKey?.(k);
+    });
+    if (settings.activeProviderId) {
+      elements.providerSelect.value = settings.activeProviderId;
+      aiManager.setActiveProvider(settings.activeProviderId);
+      syncKeyInputUI(settings.activeProviderId);
+    }
     await transitionTo('IDLE');
   }
 }

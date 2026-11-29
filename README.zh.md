@@ -114,7 +114,8 @@ AYUMI 不仅仅是一款应用，它代表了自主生活与以人为本的辅�
 │                                                                 │
 │  5. AI 与自然语言层 (ai-provider.js)                            │
 │     - AYUMI 本地 NLP（离线健康语义查询）                        │
-│     - Google Gemini 2.0 Flash 多模态（直接处理 WAV 音频）       │
+│     - 手机直连云端（无需电脑或 Tailscale）：Gemini 2.0、        │
+│       OpenAI（Whisper+GPT）与 Anthropic Claude                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -163,6 +164,15 @@ node build.js
 ```
 
 该命令将生成 `dist/com.ayumi.app-1.0.0.mmpkg`，可直接导入 **MemoMind Plugin Studio** 或通过手机 App 的 **Developer Workbench（开发者工作台）** 安装到眼镜上。
+
+---
+
+## 🙏 更新日志与 MemoMind 开发者社群致谢
+
+* **手机直连多家 AI（无需电脑与 Tailscale）：** 在 **Google Gemini 2.0 Flash** 与 **AYUMI 本地模式** 基础上，新增手机端直连 **OpenAI（Whisper 语音识别 + GPT-4o mini）** 与 **Anthropic Claude** 支持。
+* **模拟器与浏览器麦克风兜底：** 在 MemoMind Studio 未连接实体眼镜时，自动启用 `getUserMedia` 麦克风采集。
+* **镜腿按键识别优化：** 同时适配 `single` 与 `long` 按键及释放事件，提升免手持触发稳定性。
+* **社群致谢：** 特别感谢 MemoMind Discord 开发者频道 `#dev-discussions` 与 `#dev-support` 的伙伴们（包括 **George**、**Tachyon**、**KIMDOYOON**、**PeerlessPattern** 以及 MemoMind 官方团队的 **memo fly fish**）分享真机音频、按键灵敏度与 HUD 性能优化经验。
 
 ---
 

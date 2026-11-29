@@ -156,13 +156,15 @@
           <label for="provider-select" id="lbl-ai-engine" data-i18n="settings.aiEngine">Motor de Asistente IA:</label>
           <select id="provider-select" class="provider-select">
             <option value="mock" selected>AYUMI Local (Salud & Accesibilidad)</option>
-            <option value="gemini">Google Gemini 2.0 Flash (Multimodal)</option>
+            <option value="gemini">Google Gemini 2.0 Flash (Directo Móvil)</option>
+            <option value="openai">OpenAI ChatGPT / Whisper (Directo Móvil)</option>
+            <option value="claude">Anthropic Claude (Directo Móvil)</option>
           </select>
         </div>
 
         <div id="gemini-key-group" style="display: none; margin-top: 10px;">
-          <label for="gemini-key-input" id="lbl-gemini-key" data-i18n="settings.geminiKeyLabel">Clave API de Gemini:</label>
-          <input type="password" id="gemini-key-input" class="text-input" placeholder="AIzaSy..." autocomplete="off">
+          <label for="gemini-key-input" id="lbl-gemini-key" data-i18n="settings.geminiKeyLabel">Clave API (Gemini / OpenAI / Claude):</label>
+          <input type="password" id="gemini-key-input" class="text-input" placeholder="AIzaSy... / sk-... / sk-ant-..." autocomplete="off">
           <button id="btn-save-key" class="btn-primary" style="margin-top: 6px;" data-i18n="settings.geminiKeyBtn">Guardar Clave</button>
         </div>
       </div>

@@ -15,6 +15,8 @@ const DEFAULT_SETTINGS = Object.freeze({
   hudTimeoutSeconds: 12,
   autoListenOnButton: true,
   geminiApiKey: '',
+  openaiApiKey: '',
+  claudeApiKey: '',
 });
 
 export class MemoryService {

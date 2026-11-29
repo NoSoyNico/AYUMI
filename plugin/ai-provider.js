@@ -278,15 +278,7 @@ export class GeminiAIProvider extends BaseAIProvider {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:generateContent?key=${this.apiKey}`;
     const currentLang = i18n.getLanguage();
 
-    const systemPrompt =
-      `You are AYUMI, an intelligent hands-free assistant projected on MemoMind smart glasses for Nicolás Carvajal (@El.Bioniico). ` +
-      `Nico is an amputee who uses a wheelchair or prosthesis/crutches and needs ultra-efficient, hands-free telemetry and answers. ` +
-      `Your display is a 600x350 monochrome HUD. ` +
-      `CRITICAL RULES: ` +
-      `1. ALWAYS RESPOND IN THE USER'S CHOSEN LANGUAGE: ${currentLang.toUpperCase()} (es = Spanish, en = English, zh = Chinese, fr = French, ru = Russian). ` +
-      `2. Be extremely concise: maximum 2 short lines (less than 80 characters total). ` +
-      `3. No markdown bold/italics, no asterisks. Use simple bullet points (•) if listing. ` +
-      `4. Tone: empowering, clear, highly accessible.`;
+    const systemPrompt = buildAyumiSystemPrompt(currentLang);
 
     const contents = [
       {
@@ -324,6 +316,171 @@ export class GeminiAIProvider extends BaseAIProvider {
   }
 }
 
+/**
+ * Shared HUD-formatted system prompt for cloud AI providers
+ */
+function buildAyumiSystemPrompt(langCode) {
+  return (
+    `You are AYUMI, an intelligent hands-free assistant projected on MemoMind smart glasses for Nicolás Carvajal (@El.Bioniico). ` +
+    `Nico is an amputee who uses a wheelchair or prosthesis/crutches and needs ultra-efficient, hands-free telemetry and answers. ` +
+    `Your display is a 600x350 monochrome HUD. ` +
+    `CRITICAL RULES: ` +
+    `1. ALWAYS RESPOND IN THE USER'S CHOSEN LANGUAGE: ${(langCode || 'es').toUpperCase()} (es = Spanish, en = English, zh = Chinese, fr = French, ru = Russian). ` +
+    `2. Be extremely concise: maximum 2 short lines (less than 80 characters total). ` +
+    `3. No markdown bold/italics, no asterisks. Use simple bullet points (•) if listing. ` +
+    `4. Tone: empowering, clear, highly accessible.`
+  );
+}
+
+/**
+ * Direct Phone-to-Cloud OpenAI Provider (Whisper STT + GPT-4o-mini)
+ */
+export class OpenAIProvider extends BaseAIProvider {
+  constructor(apiKey = '', model = 'gpt-4o-mini', sttInstance = null) {
+    super('openai', 'OpenAI ChatGPT (Directo Móvil)');
+    this.apiKey = apiKey;
+    this.model = model;
+    this.stt = sttInstance || new NativeSpanishSTT('es-MX');
+  }
+
+  setApiKey(key) {
+    this.apiKey = (key || '').trim();
+  }
+
+  async transcribe(audioBlob, options = {}) {
+    if (options.detectedText && options.detectedText.trim()) {
+      return options.detectedText.trim();
+    }
+    if (options.manualQuery && options.manualQuery.trim()) {
+      return options.manualQuery.trim();
+    }
+    if (!this.apiKey) {
+      throw new Error('OpenAI API Key required');
+    }
+    if (!audioBlob) {
+      const fromStt = await this.stt.stop();
+      if (fromStt && fromStt.trim()) return fromStt.trim();
+      throw new Error('No audio captured for Whisper transcription');
+    }
+
+    const formData = new FormData();
+    const ext = (audioBlob.type || '').includes('webm') ? 'webm' : 'wav';
+    formData.append('file', audioBlob, `voice.${ext}`);
+    formData.append('model', 'whisper-1');
+    const lang = i18n.getLanguage();
+    if (['es', 'en', 'zh', 'fr', 'ru'].includes(lang)) {
+      formData.append('language', lang);
+    }
+
+    const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${this.apiKey}` },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`OpenAI Whisper (${response.status}): ${err.slice(0, 80)}`);
+    }
+
+    const data = await response.json();
+    return (data.text || '').trim() || i18n.t('pill.health');
+  }
+
+  async generateResponse(prompt, history = [], options = {}) {
+    if (!this.apiKey) {
+      throw new Error('Configura tu clave de OpenAI en los ajustes');
+    }
+
+    const systemPrompt = buildAyumiSystemPrompt(i18n.getLanguage());
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${this.apiKey}`,
+      },
+      body: JSON.stringify({
+        model: this.model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: prompt },
+        ],
+        max_tokens: 120,
+        temperature: 0.5,
+      }),
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`OpenAI Error (${response.status}): ${err.slice(0, 80)}`);
+    }
+
+    const data = await response.json();
+    return data.choices?.[0]?.message?.content?.trim() || 'No response.';
+  }
+}
+
+/**
+ * Direct Phone-to-Cloud Anthropic Claude Provider
+ */
+export class ClaudeAIProvider extends BaseAIProvider {
+  constructor(apiKey = '', model = 'claude-3-5-haiku-latest', sttInstance = null) {
+    super('claude', 'Anthropic Claude (Directo Móvil)');
+    this.apiKey = apiKey;
+    this.model = model;
+    this.stt = sttInstance || new NativeSpanishSTT('es-MX');
+  }
+
+  setApiKey(key) {
+    this.apiKey = (key || '').trim();
+  }
+
+  async transcribe(audioBlob, options = {}) {
+    if (options.detectedText && options.detectedText.trim()) {
+      return options.detectedText.trim();
+    }
+    if (options.manualQuery && options.manualQuery.trim()) {
+      return options.manualQuery.trim();
+    }
+    const fromStt = await this.stt.stop();
+    if (fromStt && fromStt.trim()) {
+      return fromStt.trim();
+    }
+    return i18n.t('pill.health');
+  }
+
+  async generateResponse(prompt, history = [], options = {}) {
+    if (!this.apiKey) {
+      throw new Error('Configura tu clave de Claude en los ajustes');
+    }
+
+    const systemPrompt = buildAyumiSystemPrompt(i18n.getLanguage());
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': this.apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: this.model,
+        max_tokens: 120,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(`Claude Error (${response.status}): ${err.slice(0, 80)}`);
+    }
+
+    const data = await response.json();
+    return data.content?.[0]?.text?.trim() || 'No response.';
+  }
+}
+
 export class AIProviderManager {
   constructor(healthService = null) {
     this.providers = new Map();
@@ -333,6 +490,8 @@ export class AIProviderManager {
     const offlineAssistant = new SmartSpanishAssistant(healthService, this.nativeSTT);
     this.registerProvider(offlineAssistant);
     this.registerProvider(new GeminiAIProvider());
+    this.registerProvider(new OpenAIProvider('', 'gpt-4o-mini', this.nativeSTT));
+    this.registerProvider(new ClaudeAIProvider('', 'claude-3-5-haiku-latest', this.nativeSTT));
   }
 
   registerProvider(provider) {

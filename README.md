@@ -114,7 +114,8 @@ AYUMI is more than an app; it is a statement of autonomy and purpose-driven assi
 │                                                                 │
 │  5. AI & NLP Provider Layer (ai-provider.js)                    │
 │     - AYUMI Local NLP (Offline semantic health queries)         │
-│     - Google Gemini 2.0 Flash Multimodal (Direct WAV audio)     │
+│     - Direct Phone-to-Cloud: Gemini 2.0, OpenAI (Whisper+GPT),  │
+│       and Anthropic Claude (no PC or Tailscale required)        │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -163,6 +164,15 @@ node build.js
 ```
 
 This generates `dist/com.ayumi.app-1.0.0.mmpkg`, ready to load into **MemoMind Plugin Studio** or install onto the glasses via the mobile app's **Developer Workbench**.
+
+---
+
+## 🙏 Updates & MemoMind Developer Community Credits
+
+* **Direct Phone-to-Cloud AI Providers (No PC / No Tailscale):** Added direct mobile support for **OpenAI (Whisper STT + GPT-4o mini)** and **Anthropic Claude**, alongside **Google Gemini 2.0 Flash** and **AYUMI Local**.
+* **Simulator & Browser Microphone Fallback:** Added automatic `getUserMedia` fallback when testing in MemoMind Studio without physical glasses attached.
+* **Improved Glasses Temple Input:** Mapped both `single` and `long` button events and release triggers for reliable hands-free activation.
+* **Community Thanks:** Special thanks to the MemoMind Discord developer community in `#dev-discussions` & `#dev-support` (including **George**, **Tachyon**, **KIMDOYOON**, **PeerlessPattern**, and **memo fly fish** from the MemoMind team) for sharing real-device audio, button sensitivity, and HUD optimization insights.
 
 ---
 
