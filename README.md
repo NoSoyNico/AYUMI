@@ -1,181 +1,184 @@
-# AYUMI · Asistente de Salud & Movilidad Manos Libres
+# AYUMI · Hands-Free Health & Mobility Assistant
 
-> **Creado por Nicolás Carvajal**  
-> 🦾 Atleta Biónico · Proyecto de Accesibilidad y Autonomía Personal  
-> 📸 Instagram / Facebook: **@El.Bioniico** · 🎵 TikTok: **@nosoynico**  
-> 👓 Diseñado para gafas inteligentes **MemoMind One** (HUD 600×350)
+🌐 **Language:** **English** | [Español](README.es.md)
 
-[![Apoya a Nico en Ko-fi](https://img.shields.io/badge/Ko--fi-Apoyar%20el%20proyecto-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/bioniico)
-[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-00e676?style=for-the-badge)](LICENSE)
+> **Created by Nicolás Carvajal**<br>
+> 🦾 Bionic Athlete · Accessibility & Personal Autonomy Project<br>
+> 📸 Instagram / Facebook: **@El.Bioniico** · 🎵 TikTok: **@nosoynico**<br>
+> 👓 Built for **MemoMind One** Smart Glasses (600×350 HUD)
 
-![AYUMI en MemoMind Studio](docs/screenshots/ayumi_studio_overview.png)
+[![Support Nico on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20the%20project-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/bioniico)
+[![MIT License](https://img.shields.io/badge/License-MIT-00e676?style=for-the-badge)](LICENSE)
+
+![AYUMI in MemoMind Studio](docs/screenshots/ayumi_studio_overview.png)
 
 ---
 
-## 🦾 La Historia Detrás de AYUMI: ¿Por Qué Nació Esta App?
+## 🦾 The Story Behind AYUMI: Why This App Exists
 
-> *"Fíjate que me dormí pensando qué hacer real para que fuera funcional en el contexto de que soy una persona amputada y a veces traigo las manos ocupadas con la silla de ruedas o con las muletas. Por eso compré los lentes, para facilitarme la vida. Y dentro de mi pensamiento para facilitarla se me ocurrió esta app: poder leer la salud de Apple, Oura, RingConn, Strava... para que en las mañanas al ponértelas y preguntarle cómo andamos de salud, te devuelva el resumen sin usar las manos."*  
+> *"I fell asleep thinking about what I could actually build that would be functional in my real life as an amputee, when my hands are often busy with my wheelchair or crutches. That's why I bought smart glasses—to make life easier. While thinking about how to make it practical, this app came to mind: reading health data from Apple Health, Oura, RingConn, Strava... so that in the morning, when you put the glasses on and ask how your health is doing, it gives you a summary completely hands-free."*<br>
 > — **Nicolás Carvajal (@El.Bioniico)**
 
-La mayoría de la tecnología moderna está diseñada asumiendo que el usuario siempre tiene dos manos libres para sostener un teléfono, tocar una pantalla y escribir. 
+Most modern technology is designed under the assumption that the user always has two free hands to hold a phone, tap a screen, and type.
 
-Para quienes somos personas amputadas, usuarias de silla de ruedas o personas que caminamos con muletas o prótesis, la realidad es muy distinta: **nuestras manos son nuestro medio de transporte, nuestro equilibrio y nuestro apoyo.** Cada vez que nos vemos obligados a detenernos, sacar un celular del bolsillo y mirar hacia abajo, estamos perdiendo estabilidad, tiempo y autonomía.
+For amputees, wheelchair users, and people who walk with crutches or prosthetics, reality is very different: **our hands are our means of transport, our balance, and our support.** Every time we are forced to stop, pull a phone out of a pocket, and look down, we lose stability, time, and autonomy.
 
-Compré las gafas inteligentes **MemoMind One** con un propósito muy claro: **recuperar libertad**. Sabía que tener una pantalla óptica flotando en mi campo de visión y micrófonos directos en la patilla podían cambiar mi día a día. Pero faltaba lo más importante: **el software adecuado**.
+I bought **MemoMind One** smart glasses with one clear goal: **reclaiming freedom.** Having a floating optical display in my field of view and microphones right at the temple can change everyday life—but the most important piece was missing: **the right software.**
 
-Las aplicaciones de salud tradicionales ignoran la discapacidad motriz: cuentan "pasos" cuando estás en una silla de ruedas, o no tienen en cuenta el esfuerzo biomecánico de caminar con una prótesis. Por eso creé **AYUMI** (del japonés **歩み**: *el caminar, avanzar paso a paso, progreso*).
-
----
-
-## 💡 ¿Cómo Esperamos Ayudar a la Gente?
-
-AYUMI no es solo una aplicación; es una declaración de autonomía y tecnología asistiva con propósito:
-
-1. **Autonomía 100% Manos Libres:**
-   * Una persona en silla de ruedas o con muletas ya no tiene que soltar las ruedas o los bastones para saber cómo durmió, cómo está su ritmo cardíaco o cuánta energía le queda. Solo levanta la mirada y la información está ahí.
-
-2. **Inclusión Real en la Movilidad (Silla vs. Prótesis):**
-   * **Modo Silla de Ruedas:** Mide y registra los **empujes de silla (wheelchair pushes)**, distancia recorrida y calorías quemadas impulsándose.
-   * **Modo Prótesis / Pasos:** Para los momentos en que usamos prótesis para caminar, conmuta instantáneamente al conteo de **pasos caminados** y gasto energético.
-
-3. **Prevención y Cuidado de la Salud:**
-   * El esfuerzo físico de una persona con amputación o en silla de ruedas es significativamente mayor. AYUMI centraliza la telemetría de anillos como **Oura Ring**, **RingConn** y **Salud de Apple** (sueño profundo, recuperación HRV, frecuencia cardíaca en reposo y SpO2) para evitar fatiga extrema y cuidar el corazón.
-
-4. **Carrusel Automático para Desplazamientos:**
-   * Al estar en movimiento, el HUD rota solo cada 8 segundos entre tu resumen de salud, sueño, signos vitales y movilidad. No tienes que tocar ningún botón.
-
-5. **Accesibilidad Internacional (5 Idiomas):**
-   * Traducido de forma nativa a **Español, Inglés, Chino (idioma de MemoMind/XGIMI), Francés y Ruso**, llevando esta solución a comunidades con discapacidad alrededor del mundo.
-
-6. **Inspiración para la Comunidad:**
-   * Demostrar que las personas con discapacidad no somos únicamente consumidoras de tecnología adaptada, sino que **tenemos la capacidad de programar, diseñar e innovar** soluciones reales que mejoren la vida de miles de personas.
+Traditional health apps ignore physical disability: they count "steps" when you're in a wheelchair, or fail to account for the biomechanical effort of walking with a prosthesis. That is why I created **AYUMI** (from the Japanese **歩み**: *walking, taking steps, moving forward*).
 
 ---
 
-## 🌟 Características de la Aplicación
+## 💡 How AYUMI Helps People
 
-| Módulo | Lo que hace | Beneficio para el usuario |
+AYUMI is more than an app; it is a statement of autonomy and purpose-driven assistive technology:
+
+1. **100% Hands-Free Autonomy:**
+   * A wheelchair or crutch user no longer has to let go of wheels or canes just to check how they slept, their heart rate, or how much energy they have left. Just glance up and the data is right there.
+
+2. **Real Mobility Inclusion (Wheelchair vs. Prosthesis):**
+   * **Wheelchair Mode:** Tracks and displays **wheelchair pushes**, distance traveled, and active calories burned pushing.
+   * **Prosthesis / Steps Mode:** When wearing a prosthesis to walk, switches instantly to **step count** and walking energy expenditure.
+
+3. **Prevention & Health Monitoring:**
+   * Daily physical exertion for an amputee or wheelchair user is significantly higher. AYUMI centralizes telemetry from **Oura Ring**, **RingConn**, and **Apple Health** (deep sleep, HRV recovery, resting heart rate, and SpO2) to prevent extreme fatigue and protect cardiovascular health.
+
+4. **Hands-Free Auto-Cycling Carousel:**
+   * While on the move, the HUD automatically cycles every 8 seconds between your health summary, sleep breakdown, vital signs, and mobility—no buttons required.
+
+5. **International Accessibility (5 Languages):**
+   * Natively localized into **English, Spanish, Chinese, French, and Russian**, bringing this tool to disability communities worldwide.
+
+6. **Empowering the Community:**
+   * Proving that people with disabilities are not just passive consumers of adaptive tech—we can **code, design, and innovate** real solutions that improve thousands of lives.
+
+---
+
+## 🌟 Application Features
+
+| Module | What it does | Benefit for the user |
 | :--- | :--- | :--- |
-| **Selector de Movilidad** | Alterna con un toque entre `♿ Silla` y `🚶‍♂️ Prótesis`. | Telemetría exacta según si estás rodando o caminando con prótesis. |
-| **Morning Health Briefing** | Al ponerte las gafas por la mañana, proyecta tu score de salud (0-100) y batería corporal. | Sabes de inmediato tu nivel de preparación para el día. |
-| **Desglose de Sueño** | Gráficas de fases (Profundo, REM, Ligero) y eficiencia (Oura / Apple Health). | Conocer la calidad real del descanso para dosificar la energía física. |
-| **Signos Cardíacos & HRV** | Frecuencia cardíaca en reposo, variabilidad HRV (recuperación nerviosa) y SpO2. | Detección de estrés fisiológico o sobreentrenamiento. |
-| **Asistente por Voz** | Responde preguntas naturales (*"¿Cómo dormí?"*, *"¿Cómo andamos de salud?"*). | Respuestas concisas en 2 líneas optimizadas para el prisma óptico. |
-| **Modo Manos Libres** | Rotación automática en HUD o avance con toque único en la patilla. | Cero dependencia de tocar la pantalla del smartphone. |
+| **Mobility Switcher** | One-tap toggle between `♿ Wheelchair` and `🚶‍♂️ Prosthesis`. | Accurate telemetry whether rolling or walking with a prosthesis. |
+| **Morning Health Briefing** | Projects your daily health score (0–100) and body battery when you put on the glasses. | Know your readiness level for the day immediately. |
+| **Sleep Breakdown** | Stage bars (Deep, REM, Light) and sleep efficiency (Oura / Apple Health). | Understand recovery quality to pace physical effort. |
+| **Heart & HRV Vitals** | Resting heart rate, HRV (nervous system recovery), and SpO2. | Early detection of physiological stress or overtraining. |
+| **Voice Assistant** | Answers natural questions (*"How did I sleep?"*, *"How is my health?"*). | Concise 2-line responses formatted for the optical waveguide. |
+| **Hands-Free Mode** | Auto-cycling HUD or single-tap temple button navigation. | Zero need to touch your smartphone screen. |
 
 ---
 
-## 📸 Galería Visual: HUD y Aplicación Móvil
+## 📸 Visual Gallery: Glasses HUD & Mobile Companion
 
-### 👓 Pantallas en el HUD de las Gafas (600×350 Monocromo)
+### 👓 Glasses HUD Screens (600×350 Monochrome)
 
-| Salud & Recuperación Diaria | Movilidad en Silla de Ruedas |
+| Daily Health & Recovery | Wheelchair Mobility |
 | :---: | :---: |
-| ![Salud y Recuperación](docs/screenshots/hud_health_overview.png) | ![Movilidad en Silla](docs/screenshots/hud_wheelchair_mobility.png) |
-| **Signos Vitales & Cardio** | **Desglose de Fases de Sueño** |
-| ![Signos Vitales](docs/screenshots/hud_vital_signs.png) | ![Fases de Sueño](docs/screenshots/hud_sleep_breakdown.png) |
+| ![Health & Recovery](docs/screenshots/hud_health_overview.png) | ![Wheelchair Mobility](docs/screenshots/hud_wheelchair_mobility.png) |
+| **Vital Signs & Cardio** | **Sleep Stage Breakdown** |
+| ![Vital Signs](docs/screenshots/hud_vital_signs.png) | ![Sleep Breakdown](docs/screenshots/hud_sleep_breakdown.png) |
 
-### 📱 Interfaz Companion en el Teléfono
+### 📱 Mobile Companion Interface
 
-| Panel de Telemetría y Selector de Modo | Asistente de Voz Manos Libres |
+| Telemetry Dashboard & Mode Switcher | Hands-Free Voice Assistant |
 | :---: | :---: |
-| ![Panel de Salud](docs/screenshots/phone_health_dashboard.jpg) | ![Asistente de Voz](docs/screenshots/phone_voice_assistant.jpg) |
+| ![Health Dashboard](docs/screenshots/phone_health_dashboard.jpg) | ![Voice Assistant](docs/screenshots/phone_voice_assistant.jpg) |
 
 ---
 
-## 🏗️ Arquitectura Técnica
+## 🏗️ Technical Architecture
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
-│                    GAFAS (MemoMind One)                         │
+│                    GLASSES (MemoMind One)                       │
 │                                                                 │
-│  [Botón patilla]            [Micrófonos Frontales]      [HUD]   │
+│  [Temple Button]            [Front Microphones]         [HUD]   │
 └────────┬─────────────────────────────┬────────────────────▲─────┘
-         │ Evento Botón (0x0100)       │ Audio Opus 16kHz   │ LZ4 GRAY_4
+         │ Button Event (0x0100)       │ Opus Audio 16kHz   │ LZ4 GRAY_4
          ▼                             ▼                    │ (560x272)
 ┌───────────────────────────────────────────────────────────┴─────┐
-│                    TELÉFONO (AYUMI Core)                        │
+│                    PHONE (AYUMI Core)                           │
 │                                                                 │
 │  1. Event Dispatcher & State Machine (plugin.js)                │
-│     [IDLE / SALUD] ➔ [LISTENING] ➔ [THINKING] ➔ [RESPONSE]      │
+│     [IDLE / HEALTH] ➔ [LISTENING] ➔ [THINKING] ➔ [RESPONSE]     │
 │                                                                 │
 │  2. Health & Mobility Service (health-service.js)               │
 │     - Oura Ring Cloud API / Apple Health / Smart Profile        │
-│     - Silla de ruedas (Empujes) vs. Prótesis (Pasos)            │
+│     - Wheelchair (Pushes) vs. Prosthesis (Steps)                │
 │                                                                 │
 │  3. HUD Rendering Engine (hud-renderer.js)                      │
-│     - Canvas 2D ➔ 4-bit Grayscale (GRAY_4) ➔ Compresión LZ4     │
-│     - display.updateImageLz4 (Vía GM Web Bridge)                │
+│     - Canvas 2D ➔ 4-bit Grayscale (GRAY_4) ➔ LZ4 Compression    │
+│     - display.updateImageLz4 (via GM Web Bridge)                │
 │                                                                 │
 │  4. Internationalization Engine (i18n.js)                       │
-│     - Diccionarios nativos para es, en, zh, fr, ru              │
+│     - Native dictionaries for es, en, zh, fr, ru                │
 │                                                                 │
 │  5. AI & NLP Provider Layer (ai-provider.js)                    │
-│     - AYUMI Local NLP (Consultas semánticas sin nube)           │
-│     - Google Gemini 2.0 Flash Multimodal (WAV / Audio directo)  │
+│     - AYUMI Local NLP (Offline semantic health queries)         │
+│     - Google Gemini 2.0 Flash Multimodal (Direct WAV audio)     │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📁 Estructura del Repositorio
+## 📁 Repository Structure
 
 ```text
 AYUMI/
-├── .gitignore                      # Exclusión estricta de credenciales y binarios
-├── README.md                       # Manifiesto, historia y documentación técnica
-├── build.js                        # Script oficial de empaquetado .mmpkg
+├── .gitignore                      # Strict exclusion of credentials and binaries
+├── README.md                       # English documentation (main)
+├── README.es.md                    # Spanish documentation
+├── build.js                        # Official .mmpkg packaging script
 ├── docs/
-│   └── screenshots/                # Capturas de pantalla en simulador y HUD
+│   └── screenshots/                # Simulator and HUD screenshots
 └── plugin/
-    ├── manifest.json               # Permisos Bridge 2.0 y dependencias
-    ├── index.html                  # Interfaz móvil companion y créditos de autor
-    ├── style.css                   # Interfaz moderna dark-mode y accesibilidad
-    ├── plugin.js                   # Orquestador central de eventos y estados
-    ├── i18n.js                     # Motor de traducción (es, en, zh, fr, ru)
-    ├── health-service.js           # Agregador de biometría Oura, Apple Health y movilidad
-    ├── hud-renderer.js             # Motor de renderizado HUD 600x350 monocromo
-    ├── ai-provider.js              # Proveedores de IA y reconocedor de voz
-    ├── memory-service.js           # Persistencia de configuración
-    ├── recording-lifecycle.js      # Control de captura de audio libre de condiciones de carrera
-    └── vendor/                     # SDK oficial Web Bridge 2.0 y decodificador Opus
+    ├── manifest.json               # Web Bridge 2.0 permissions and metadata
+    ├── index.html                  # Mobile companion UI and author credits
+    ├── style.css                   # Modern dark-mode accessible UI
+    ├── plugin.js                   # Central event orchestrator & state machine
+    ├── i18n.js                     # Localization engine (es, en, zh, fr, ru)
+    ├── health-service.js           # Oura, Apple Health & mobility aggregator
+    ├── hud-renderer.js             # 600x350 monochrome HUD rendering engine
+    ├── ai-provider.js              # AI providers & speech recognition
+    ├── memory-service.js           # Local settings & history persistence
+    ├── recording-lifecycle.js      # Race-condition-safe audio capture lifecycle
+    └── vendor/                     # Official Web Bridge 2.0 SDK & Opus decoder
 ```
 
 ---
 
-## 🔒 Privacidad y Seguridad de Datos
+## 🔒 Privacy & Data Security
 
-* **Cero claves en el código:** Este repositorio no almacena claves de API, tokens de Oura ni datos privados.
-* Las credenciales se ingresan únicamente desde la interfaz de usuario en tiempo de ejecución y se guardan de forma privada en el dispositivo local (`gm.storage` / `localStorage`).
+* **Zero hardcoded secrets:** This repository contains no API keys, Oura tokens, or private user data.
+* Credentials are entered solely through the runtime settings UI and stored locally on your device (`gm.storage` / `localStorage`).
 
 ---
 
-## 📦 Compilación del Paquete
+## 📦 Building the Package
 
-Para compilar el plugin distribuible para MemoMind One:
+To build the distributable plugin package for MemoMind One:
 
 ```bash
 node build.js
 ```
 
-Genera el paquete `dist/com.ayumi.app-1.0.0.mmpkg` listo para cargar en **MemoMind Plugin Studio** o instalar en las gafas mediante el **Developer Workbench** de la aplicación móvil.
+This generates `dist/com.ayumi.app-1.0.0.mmpkg`, ready to load into **MemoMind Plugin Studio** or install onto the glasses via the mobile app's **Developer Workbench**.
 
 ---
 
-## 💬 Comunidad y Contacto
+## 💬 Community & Contact
 
-Si eres una persona amputada, usuaria de prótesis o silla de ruedas, profesional de la salud o desarrollador que quiera colaborar con sugerencias e integraciones:
+If you are an amputee, wheelchair or prosthesis user, healthcare professional, or developer who would like to collaborate with ideas or integrations:
 
-* ☕ **Ko-fi (Apoya el proyecto):** [ko-fi.com/bioniico](https://ko-fi.com/bioniico)
+* ☕ **Ko-fi (Support the project):** [ko-fi.com/bioniico](https://ko-fi.com/bioniico)
 * 📸 **Instagram:** [@El.Bioniico](https://www.instagram.com/El.Bioniico)
 * 📘 **Facebook:** [@El.Bioniico](https://www.facebook.com/El.Bioniico)
 * 🎵 **TikTok:** [@nosoynico](https://www.tiktok.com/@nosoynico)
 
 ---
 
-## ⚖️ Aviso Legal, Marcas y Salud (Disclaimer)
+## ⚖️ Legal Notice, Trademarks & Health Disclaimer
 
-* **Proyecto Independiente:** AYUMI es un proyecto de código abierto desarrollado de forma independiente por Nicolás Carvajal (@El.Bioniico / @nosoynico) para fines de accesibilidad y autonomía personal.
-* **Propiedad de Marcas:** *MemoMind*, *MemoMind One*, *XGIMI*, *Oura*, *RingConn*, *Apple*, *Apple Health*, *HealthKit*, *Google*, *Gemini* y *Strava* son marcas comerciales de sus respectivos propietarios. Su mención en este proyecto responde exclusivamente a fines descriptivos de interoperabilidad y compatibilidad técnica (*nominative fair use*).
-* **Aviso Médico:** AYUMI es una herramienta de accesibilidad y consulta informativa. No es un dispositivo médico ni debe emplearse para el diagnóstico o tratamiento de condiciones de salud.
-* **Licencia:** Distribuido bajo licencia abierta [MIT](LICENSE) para uso y estudio libre por parte de la comunidad.
+* **Independent Project:** AYUMI is an independent open-source project developed by Nicolás Carvajal (@El.Bioniico / @nosoynico) for accessibility and personal autonomy.
+* **Trademarks:** *MemoMind*, *MemoMind One*, *XGIMI*, *Oura*, *RingConn*, *Apple*, *Apple Health*, *HealthKit*, *Google*, *Gemini*, and *Strava* are trademarks of their respective owners. Their mention in this project is strictly for descriptive interoperability and technical compatibility (*nominative fair use*).
+* **Medical Disclaimer:** AYUMI is an informational accessibility tool. It is not a medical device and must not be used for diagnosing or treating any health condition.
+* **License:** Distributed under the open-source [MIT License](LICENSE) for free community use and study.
