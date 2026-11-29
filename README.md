@@ -1,6 +1,6 @@
 # AYUMI · Hands-Free Health & Mobility Assistant
 
-🌐 **Language:** **English** | [Español](README.es.md)
+🌐 **Language:** **English** | [Español](README.es.md) | [简体中文](README.zh.md)
 
 > **Created by Nicolás Carvajal**<br>
 > 🦾 Bionic Athlete · Accessibility & Personal Autonomy Project<br>
@@ -127,6 +127,7 @@ AYUMI/
 ├── .gitignore                      # Strict exclusion of credentials and binaries
 ├── README.md                       # English documentation (main)
 ├── README.es.md                    # Spanish documentation
+├── README.zh.md                    # Simplified Chinese documentation
 ├── build.js                        # Official .mmpkg packaging script
 ├── docs/
 │   └── screenshots/                # Simulator and HUD screenshots

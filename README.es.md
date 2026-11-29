@@ -1,6 +1,6 @@
 # AYUMI · Asistente de Salud & Movilidad Manos Libres
 
-🌐 **Idioma:** [English](README.md) | **Español**
+🌐 **Idioma:** [English](README.md) | **Español** | [简体中文](README.zh.md)
 
 > **Creado por Nicolás Carvajal**<br>
 > 🦾 Atleta Biónico · Proyecto de Accesibilidad y Autonomía Personal<br>
@@ -127,6 +127,7 @@ AYUMI/
 ├── .gitignore                      # Exclusión estricta de credenciales y binarios
 ├── README.md                       # Documentación en inglés (principal)
 ├── README.es.md                    # Documentación en español
+├── README.zh.md                    # Documentación en chino simplificado
 ├── build.js                        # Script oficial de empaquetado .mmpkg
 ├── docs/
 │   └── screenshots/                # Capturas de pantalla en simulador y HUD
