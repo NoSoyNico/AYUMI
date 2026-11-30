@@ -7,6 +7,7 @@
 > 📸 Instagram / Facebook：**@El.Bioniico** · 🎵 TikTok：**@nosoynico**<br>
 > 👓 专为 **MemoMind One** 智能眼镜打造（600×350 HUD 显示）
 
+[![下载 v1.0.0 (.mmpkg)](https://img.shields.io/badge/下载-v1.0.0%20(.mmpkg)-00e5ff?style=for-the-badge&logo=github)](https://github.com/NoSoyNico/AYUMI/releases/latest)
 [![在 Ko-fi 支持 Nico](https://img.shields.io/badge/Ko--fi-支持此项目-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/bioniico)
 [![MIT 开源协议](https://img.shields.io/badge/License-MIT-00e676?style=for-the-badge)](LICENSE)
 
@@ -155,9 +156,15 @@ AYUMI/
 
 ---
 
-## 📦 编译打包
+## 📦 下载与安装（开箱即用）
 
-构建适用于 MemoMind One 的可分发插件包：
+1. 前往 [Releases 页面](https://github.com/NoSoyNico/AYUMI/releases/latest) 直接下载 **`com.ayumi.app-1.0.0.mmpkg`**。
+2. 导入 **MemoMind Plugin Studio** 进行预览或扫码传输，或通过手机 App 的 **Developer Workbench（开发者工作台）** 安装到眼镜中。
+3. *（可选）* 在手机端打开 AYUMI 的 **设置 ⚙️**，选择 **Gemini**、**OpenAI (ChatGPT)** 或 **Claude** 并填写自己的 API 密钥（仅保存在本地设备）。
+
+### 从源码编译
+
+如需自行构建适用于 MemoMind One 的可分发插件包：
 
 ```bash
 node build.js

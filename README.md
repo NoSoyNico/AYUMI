@@ -7,6 +7,7 @@
 > 📸 Instagram / Facebook: **@El.Bioniico** · 🎵 TikTok: **@nosoynico**<br>
 > 👓 Built for **MemoMind One** Smart Glasses (600×350 HUD)
 
+[![Download v1.0.0 (.mmpkg)](https://img.shields.io/badge/Download-v1.0.0%20(.mmpkg)-00e5ff?style=for-the-badge&logo=github)](https://github.com/NoSoyNico/AYUMI/releases/latest)
 [![Support Nico on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20the%20project-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/bioniico)
 [![MIT License](https://img.shields.io/badge/License-MIT-00e676?style=for-the-badge)](LICENSE)
 
@@ -155,9 +156,15 @@ AYUMI/
 
 ---
 
-## 📦 Building the Package
+## 📦 Download & Install (Ready to Use)
 
-To build the distributable plugin package for MemoMind One:
+1. Download **`com.ayumi.app-1.0.0.mmpkg`** directly from the [Releases page](https://github.com/NoSoyNico/AYUMI/releases/latest).
+2. Load it into **MemoMind Plugin Studio** (to preview or send via QR) or install it onto your glasses via the mobile app's **Developer Workbench**.
+3. *(Optional)* Open AYUMI **Settings ⚙️** on your phone to select **Gemini**, **OpenAI (ChatGPT)**, or **Claude** and enter your own API key (stored locally on your device only).
+
+### Building from Source
+
+To build the distributable plugin package yourself:
 
 ```bash
 node build.js

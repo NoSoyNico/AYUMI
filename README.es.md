@@ -7,6 +7,7 @@
 > 📸 Instagram / Facebook: **@El.Bioniico** · 🎵 TikTok: **@nosoynico**<br>
 > 👓 Diseñado para gafas inteligentes **MemoMind One** (HUD 600×350)
 
+[![Descargar v1.0.0 (.mmpkg)](https://img.shields.io/badge/Descargar-v1.0.0%20(.mmpkg)-00e5ff?style=for-the-badge&logo=github)](https://github.com/NoSoyNico/AYUMI/releases/latest)
 [![Apoya a Nico en Ko-fi](https://img.shields.io/badge/Ko--fi-Apoyar%20el%20proyecto-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/bioniico)
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-00e676?style=for-the-badge)](LICENSE)
 
@@ -155,9 +156,15 @@ AYUMI/
 
 ---
 
-## 📦 Compilación del Paquete
+## 📦 Descarga e Instalación (Listo para Usar)
 
-Para compilar el plugin distribuible para MemoMind One:
+1. Descarga **`com.ayumi.app-1.0.0.mmpkg`** directamente desde la sección de [Releases](https://github.com/NoSoyNico/AYUMI/releases/latest).
+2. Cárgalo en **MemoMind Plugin Studio** (para probarlo o pasarlo por QR) o instálalo en tus gafas desde el **Developer Workbench** de la app móvil.
+3. *(Opcional)* Abre **Ajustes ⚙️** de AYUMI en tu celular para elegir **Gemini**, **OpenAI (ChatGPT)** o **Claude** y pegar tu propia API Key (se guarda solo en tu dispositivo).
+
+### Compilar desde el código fuente
+
+Si prefieres compilar el paquete distribuible manualmente:
 
 ```bash
 node build.js
